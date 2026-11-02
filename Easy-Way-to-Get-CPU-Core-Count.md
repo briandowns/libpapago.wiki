@@ -1,3 +1,5 @@
+Helper function to be used when setting thread count in config.
+
 ```c
 #include <unistd.h>
 
