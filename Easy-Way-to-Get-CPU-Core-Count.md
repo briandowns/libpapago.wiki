@@ -15,10 +15,11 @@ cpu_count(void)
     int mib[2] = { CTL_HW, HW_NCPU };
     int ncpu = 0;
     size_t len = sizeof(ncpu);
-    if (sysctl(mib, 2, &ncpu, &len, NULL, 0) == -1 || ncpu < 1)
+    if (sysctl(mib, 2, &ncpu, &len, NULL, 0) == -1 || ncpu < 1) {
         return 1;
+    }
     return ncpu;
-#else /* Linux and other POSIX */
+#else // Linux and other POSIX
     long n = sysconf(_SC_NPROCESSORS_ONLN);
     return n < 1 ? 1 : (int)n;
 #endif
